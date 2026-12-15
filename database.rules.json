@@ -1,0 +1,60 @@
+{
+  "rules": {
+    "hvrooms": {
+      "$code": {
+        ".read": true,
+        ".write": true,
+        "meta": {
+          ".validate": "newData.hasChildren(['map','max','host','phase']) && newData.child('map').isString() && newData.child('map').val().length < 40 && newData.child('max').isNumber() && newData.child('max').val() >= 2 && newData.child('max').val() <= 8 && newData.child('host').isString() && newData.child('host').val().length < 24 && newData.child('phase').isString()"
+        },
+        "players": {
+          "$id": {
+            ".validate": "newData.hasChildren(['name','slot']) && newData.child('name').isString() && newData.child('name').val().length <= 16 && newData.child('slot').isNumber() && newData.child('slot').val() >= 0 && newData.child('slot').val() < 8"
+          }
+        }
+      }
+    },
+    "hvopen": {
+      ".read": true,
+      "$code": {
+        ".write": true,
+        ".validate": "!newData.exists() || ($code.matches(/^CLANK-[0-9]{4}$/) && newData.hasChildren(['map','name','players','max','beat']) && newData.child('map').isString() && newData.child('map').val().length < 40 && newData.child('name').isString() && newData.child('name').val().length <= 16 && newData.child('players').isNumber() && newData.child('players').val() >= 0 && newData.child('players').val() <= 8 && newData.child('max').isNumber() && newData.child('max').val() >= 2 && newData.child('max').val() <= 8 && newData.child('beat').isNumber())"
+      }
+    },
+    "usernames": {
+      "$name": {
+        ".read": "auth != null && auth.uid == 'ipOZ7bq6m0OqN3ZcToiPYQcu0lW2'",
+        ".write": "(auth != null && !data.exists() && newData.isString() && newData.val() == auth.uid && $name.matches(/^[a-z0-9]{3,16}$/)) || (auth != null && data.val() == auth.uid && !newData.exists())"
+      }
+    },
+    "players": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid",
+        "name": {
+          ".read": "auth != null && (auth.uid == $uid || auth.uid == 'ipOZ7bq6m0OqN3ZcToiPYQcu0lW2')",
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9]{3,16}$/)"
+        },
+        "coins": {
+          ".read": "auth != null && (auth.uid == $uid || auth.uid == 'ipOZ7bq6m0OqN3ZcToiPYQcu0lW2')",
+          ".write": "auth != null && (auth.uid == $uid || auth.uid == 'ipOZ7bq6m0OqN3ZcToiPYQcu0lW2')",
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9999999"
+        },
+        "tracks": {
+          ".validate": "newData.isString() && newData.val().length <= 800 && (newData.val() == '' || newData.val().matches(/^([a-z]+:[0-2])(,[a-z]+:[0-2])*$/))"
+        },
+        "unlock": {
+          ".validate": "newData.isBoolean()"
+        }
+      }
+    },
+    "presence": {
+      ".read": "auth != null && auth.uid == 'ipOZ7bq6m0OqN3ZcToiPYQcu0lW2'",
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid",
+        ".validate": "newData.isNumber() && newData.val() <= now + 10000 && newData.val() + 120000 > now"
+      }
+    }
+  }
+}
